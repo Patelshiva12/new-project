@@ -3,134 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027 — Best Friends &amp; Midnight Magic</title>
+  <title>2027 Midnight Magic — Just For My Bestie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="magic-canvas" aria-hidden="true"></canvas>
-  <div class="aurora-bg" aria-hidden="true"></div>
+  <div class="aurora-mesh" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-spark">✦</span>
-      <span>2027 Magic</span>
+  <!-- FIRST PAGE: MAGICAL LOGIN PORTAL -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="portal-ring" aria-hidden="true">✦</div>
+      <p class="login-eyebrow">Private Midnight Invitation &bull; 2027</p>
+      <h1 class="login-title">Unlock Your New Year Magic</h1>
+      <p class="login-sub">
+        A secret seaside surprise made just for my favorite person.
+      </p>
+
+      <form id="login-form" class="login-form">
+        <div class="input-group">
+          <label for="bestie-name">Your Name, Bestie</label>
+          <input id="bestie-name" type="text" maxlength="24" placeholder="Enter your name..." required />
+        </div>
+        <div class="input-group">
+          <label for="magic-code">Magic Passcode <span class="hint">(Hint: 2027)</span></label>
+          <input id="magic-code" type="password" maxlength="20" placeholder="Enter 2027..." required />
+        </div>
+        <p id="login-error" class="login-error" hidden>Psst! Try passcode <strong>2027</strong> ✨</p>
+        <button type="submit" class="btn-magic-primary">✨ Open My 2027 Surprise</button>
+      </form>
     </div>
-    <nav class="nav-actions">
-      <button id="btn-finale" class="btn btn-gold" type="button">✨ Launch Fireworks</button>
-      <button id="btn-sound" class="btn btn-glass" type="button" aria-pressed="false">🔇 Sound Off</button>
-    </nav>
-  </header>
+  </section>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">December 31, 2026 &rarr; January 1, 2027</p>
-        <h1 class="hero-title">
-          <span class="script-accent">Happy New Year</span>
-          <span class="year-glow">2027</span>
+  <!-- MAIN EXPERIENCE (UNLOCKED AFTER LOGIN) -->
+  <div id="magic-stage" class="magic-stage" hidden>
+    <!-- Compact Left-Side Countdown -->
+    <aside class="left-countdown" aria-label="New Year 2027 Countdown">
+      <div class="cd-dot"></div>
+      <div class="cd-info">
+        <span class="cd-title" id="cd-title">2027 IN</span>
+        <div class="cd-digits">
+          <span id="cd-hours">00</span>:<span id="cd-mins">00</span>:<span id="cd-secs">00</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Top Minimal Controls -->
+    <header class="floating-nav">
+      <div class="welcome-pill" id="welcome-pill">✦ For My Bestie</div>
+      <div class="nav-btns">
+        <button id="btn-finale" class="btn-pill btn-gold-glow" type="button">🎆 Sparkle Show</button>
+        <button id="btn-sound" class="btn-pill" type="button" aria-pressed="false">🔇</button>
+      </div>
+    </header>
+
+    <!-- Unique Asymmetric Showcase -->
+    <main class="stage-grid">
+      <div class="story-pane">
+        <span class="year-badge">HAPPY NEW YEAR 2027</span>
+        <h1 class="display-title">
+          <span class="script-name" id="personal-greeting">For You, Bestie</span>
+          <span class="serif-headline">Under the Same Midnight Sky</span>
         </h1>
-        <p class="hero-subtitle">
-          You’re not just my best friend — you’re my favorite chapter, my 2 AM laugh, and the magic that makes every year brighter.
-          Here’s to 2027: same crazy bond, endless ocean nights, and memories we’ll never outgrow. ✨
-        </p>
 
-        <div class="countdown-card" id="countdown-card">
-          <div class="countdown-label" id="countdown-label">Countdown to Midnight Magic 2027</div>
-          <div class="countdown-grid" id="countdown-grid">
-            <div class="time-box"><span id="cd-hours">00</span><small>Hours</small></div>
-            <div class="time-sep">:</div>
-            <div class="time-box"><span id="cd-mins">00</span><small>Minutes</small></div>
-            <div class="time-sep">:</div>
-            <div class="time-box"><span id="cd-secs">00</span><small>Seconds</small></div>
-          </div>
+        <div class="heart-caption-card">
+          <div class="quote-mark">“</div>
+          <p class="heart-caption">
+            No matter how many years pass or where life takes us, you’ll always be my favorite person to watch the midnight sky with.
+            Thank you for being my safe place, my loudest laugh, and my best memory of every year.
+            <strong>Happy New Year 2027, Bestie</strong> — may this year treat your heart as kindly as you treat everyone around you. ✨💛
+          </p>
         </div>
 
-        <div class="hero-cta">
-          <button id="btn-magic-hug" class="btn btn-gold" type="button">🪄 Send Bestie Magic</button>
-          <a href="#creator" class="btn btn-glass">🏮 Write a Wish for Bestie</a>
+        <div class="stage-actions">
+          <button id="btn-magic-hug" class="btn-magic-primary" type="button">🪄 Release Wish Lantern</button>
+          <span class="tap-hint">Tap anywhere in the sky for fireworks</span>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="frame-glow single-magic-frame" id="featured-frame" role="button" tabindex="0" aria-label="Open featured New Year image">
+      <div class="visual-pane">
+        <div class="arch-frame" id="featured-frame" role="button" tabindex="0" aria-label="View full screen image">
+          <div class="arch-shimmer"></div>
           <img src="images/hero-celebration.jpg" alt="Back view of girl and boy best friends on a night beach holding sparklers under 2027 ocean fireworks" />
-          <div class="frame-caption">
-            “Years may change, calendars may flip — but my favorite place in 2027 will always be right beside you. Happy New Year, Bestie! ✨”
-          </div>
+          <div class="arch-tag">Seaside Midnight &bull; Forever Us ✨</div>
         </div>
       </div>
-    </section>
+    </main>
+  </div>
 
-    <section id="magic-note" class="section">
-      <div class="glass-panel magic-letter">
-        <p class="eyebrow">✦ A Little Midnight Magic For You ✦</p>
-        <h2>To My Forever Best Friend</h2>
-        <p class="letter-text">
-          “Some people come into your life and turn ordinary days into magic. Thank you for every laugh, every late-night talk, and every silent moment where just sitting side by side was enough. May 2027 give you every happiness your heart deserves — and keep us just like this, forever.”
-        </p>
-      </div>
-    </section>
-
-    <section id="creator" class="section creator-section">
-      <div class="section-header">
-        <p class="eyebrow">Interactive Magic Studio</p>
-        <h2>Create &amp; Release Your New Year Wish</h2>
-        <p>Personalize a glowing Best Friends 2027 card and send a wish lantern into the sky.</p>
-      </div>
-
-      <div class="creator-layout">
-        <form id="wish-form" class="glass-panel">
-          <div class="field">
-            <label for="friend-one">First Best Friend (e.g. Girl)</label>
-            <input id="friend-one" type="text" maxlength="28" value="Aarohi" placeholder="Enter name..." required />
-          </div>
-          <div class="field">
-            <label for="friend-two">Second Best Friend (e.g. Boy)</label>
-            <input id="friend-two" type="text" maxlength="28" value="Aarav" placeholder="Enter name..." required />
-          </div>
-          <div class="field">
-            <label for="wish-preset">Magic Blessing</label>
-            <select id="wish-preset">
-              <option value="May 2027 bring us endless laughter, midnight road trips, and dreams that sparkle brighter than fireworks!">Endless Laughter &amp; Dreams</option>
-              <option value="No matter where 2027 takes us, our friendship stays golden, magical, and unbreakable!">Golden Unbreakable Friendship</option>
-              <option value="Here's to 365 new days of creation, courage, cozy rooftop talks, and pure magic together!">365 Days of Creation &amp; Magic</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="custom-wish">Custom Wish (optional)</label>
-            <textarea id="custom-wish" rows="2" maxlength="160" placeholder="Write your own New Year wish..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-gold full-width">🏮 Release Wish Lantern &amp; Sparkle</button>
-        </form>
-
-        <div class="wish-preview glass-panel" id="wish-preview">
-          <div class="wish-badge">✦ 2027 Friendship Spell ✦</div>
-          <h3 id="preview-names">Aarohi &amp; Aarav</h3>
-          <p id="preview-message">May 2027 bring us endless laughter, midnight road trips, and dreams that sparkle brighter than fireworks!</p>
-          <div class="wish-footer">
-            <span>Sealed with Midnight Stardust</span>
-            <span id="lantern-count">🏮 0 Lanterns Released</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
+  <!-- Fullscreen Image Lightbox -->
   <div id="lightbox" class="lightbox" hidden>
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
     <div class="lightbox-inner">
-      <img id="lightbox-img" src="" alt="" />
-      <h3 id="lightbox-title"></h3>
-      <p id="lightbox-desc"></p>
+      <img id="lightbox-img" src="images/hero-celebration.jpg" alt="Seaside Midnight Best Friends 2027" />
+      <p class="lightbox-caption">“Years may change, but my favorite place in 2027 will always be right beside you. ✨”</p>
     </div>
   </div>
-
-  <footer class="footer">
-    <p>Made with ✨ Creation &amp; Magic for Happy New Year 2027 &bull; Click anywhere in the sky for fireworks!</p>
-  </footer>
 
   <script src="app.js"></script>
 </body>

@@ -9,11 +9,11 @@ window.addEventListener('resize', () => {
   height = canvas.height = window.innerHeight;
 });
 
-const COLORS = ['#ffd166', '#ff4d8d', '#38bdf8', '#a855f7', '#4ade80', '#fff0b3'];
+const COLORS = ['#ffd166', '#ff5d9e', '#38bdf8', '#a855f7', '#4ade80', '#fff2c6'];
 const particles = [];
 const lanterns = [];
 const shootingStars = [];
-const stars = Array.from({ length: 110 }, () => ({
+const stars = Array.from({ length: 120 }, () => ({
   x: Math.random() * width,
   y: Math.random() * height,
   r: Math.random() * 1.6 + 0.4,
@@ -34,7 +34,7 @@ function playSparkleSound(freq = 680) {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(freq * 1.6, audioCtx.currentTime + 0.25);
-    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
@@ -62,14 +62,13 @@ function launchFirework(x, y, count = 56) {
   playSparkleSound(480 + Math.random() * 420);
 }
 
-function releaseLantern(label = '2027') {
+function releaseLantern() {
   lanterns.push({
     x: Math.random() * (width * 0.8) + width * 0.1,
     y: height + 30,
     vy: -(Math.random() * 0.7 + 0.65),
     sway: Math.random() * Math.PI * 2,
     scale: Math.random() * 0.4 + 0.85,
-    label,
   });
 }
 
@@ -80,7 +79,6 @@ for (let i = 0; i < 6; i++) {
     vy: -(Math.random() * 0.55 + 0.45),
     sway: Math.random() * Math.PI * 2,
     scale: Math.random() * 0.35 + 0.8,
-    label: '✦',
   });
 }
 
@@ -120,10 +118,10 @@ setInterval(() => {
     vy: 3 + Math.random() * 3,
     life: 1,
   });
-}, 3200);
+}, 3000);
 
 function animate() {
-  ctx.fillStyle = 'rgba(6, 7, 20, 0.22)';
+  ctx.fillStyle = 'rgba(3, 5, 16, 0.24)';
   ctx.fillRect(0, 0, width, height);
 
   const now = Date.now() * 0.002;
@@ -140,8 +138,8 @@ function animate() {
     l.y += l.vy;
     l.sway += 0.02;
     const x = l.x + Math.sin(l.sway) * 14;
-    const w = 22 * l.scale;
-    const h = 30 * l.scale;
+    const w = 20 * l.scale;
+    const h = 28 * l.scale;
 
     const grad = ctx.createRadialGradient(x, l.y, 2, x, l.y, w * 1.6);
     grad.addColorStop(0, 'rgba(255, 214, 110, 0.92)');
@@ -165,7 +163,7 @@ function animate() {
 
   for (let i = shootingStars.length - 1; i >= 0; i--) {
     const st = shootingStars[i];
-    ctx.strokeStyle = `rgba(255, 240, 179, ${st.life})`;
+    ctx.strokeStyle = `rgba(255, 242, 198, ${st.life})`;
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(st.x, st.y);
@@ -202,11 +200,46 @@ function animate() {
 }
 animate();
 
+// LOGIN PORTAL LOGIC
+const loginScreen = document.getElementById('login-screen');
+const magicStage = document.getElementById('magic-stage');
+const loginForm = document.getElementById('login-form');
+const loginError = document.getElementById('login-error');
+
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('bestie-name').value.trim();
+  const code = document.getElementById('magic-code').value.trim();
+
+  if (!name || code !== '2027') {
+    loginError.hidden = false;
+    return;
+  }
+
+  loginError.hidden = true;
+  document.getElementById('personal-greeting').textContent = `For You, ${name}`;
+  document.getElementById('welcome-pill').textContent = `✦ Welcome, ${name}`;
+
+  loginScreen.hidden = true;
+  magicStage.hidden = false;
+
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      launchFirework(
+        Math.random() * (width * 0.7) + width * 0.15,
+        Math.random() * (height * 0.4) + height * 0.12,
+        75
+      );
+    }, i * 200);
+  }
+});
+
+// COMPACT LEFT COUNTDOWN
 function updateCountdown() {
   const target = new Date('2027-01-01T00:00:00');
   const diff = target - new Date();
   if (diff <= 0) {
-    document.getElementById('countdown-label').textContent = '🎉 Happy New Year 2027! Midnight Magic Has Arrived!';
+    document.getElementById('cd-title').textContent = 'HAPPY';
     document.getElementById('cd-hours').textContent = '20';
     document.getElementById('cd-mins').textContent = '27';
     document.getElementById('cd-secs').textContent = '✨';
@@ -222,6 +255,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// BUTTONS & LIGHTBOX
 document.getElementById('btn-finale').addEventListener('click', () => {
   for (let i = 0; i < 6; i++) {
     setTimeout(() => {
@@ -230,7 +264,20 @@ document.getElementById('btn-finale').addEventListener('click', () => {
         Math.random() * (height * 0.45) + height * 0.1,
         75
       );
-    }, i * 220);
+    }, i * 200);
+  }
+});
+
+document.getElementById('btn-magic-hug').addEventListener('click', () => {
+  releaseLantern();
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => {
+      launchFirework(
+        Math.random() * (width * 0.65) + width * 0.18,
+        Math.random() * (height * 0.4) + height * 0.12,
+        72
+      );
+    }, i * 180);
   }
 });
 
@@ -238,65 +285,17 @@ const soundBtn = document.getElementById('btn-sound');
 soundBtn.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
   soundBtn.setAttribute('aria-pressed', String(soundEnabled));
-  soundBtn.textContent = soundEnabled ? '🔊 Sound On' : '🔇 Sound Off';
+  soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
   if (soundEnabled) playSparkleSound(820);
 });
 
 const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxTitle = document.getElementById('lightbox-title');
-const lightboxDesc = document.getElementById('lightbox-desc');
-
-const featuredFrame = document.getElementById('featured-frame');
-if (featuredFrame) {
-  featuredFrame.addEventListener('click', () => {
-    const img = featuredFrame.querySelector('img');
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightboxTitle.textContent = 'Two Souls, One Horizon • 2027';
-    lightboxDesc.textContent = 'Years may change, calendars may flip — but my favorite place in 2027 will always be right beside you. Happy New Year, Bestie!';
-    lightbox.hidden = false;
-  });
-}
-
-const magicHugBtn = document.getElementById('btn-magic-hug');
-if (magicHugBtn) {
-  magicHugBtn.addEventListener('click', () => {
-    releaseLantern('Besties 2027');
-    for (let i = 0; i < 4; i++) {
-      setTimeout(() => {
-        launchFirework(
-          Math.random() * (width * 0.65) + width * 0.18,
-          Math.random() * (height * 0.4) + height * 0.12,
-          72
-        );
-      }, i * 180);
-    }
-  });
-}
-
+document.getElementById('featured-frame').addEventListener('click', () => {
+  lightbox.hidden = false;
+});
 document.getElementById('lightbox-close').addEventListener('click', () => {
   lightbox.hidden = true;
 });
 lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) lightbox.hidden = true;
-});
-
-let releasedCount = 0;
-const form = document.getElementById('wish-form');
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f1 = document.getElementById('friend-one').value.trim() || 'Bestie 1';
-  const f2 = document.getElementById('friend-two').value.trim() || 'Bestie 2';
-  const custom = document.getElementById('custom-wish').value.trim();
-  const preset = document.getElementById('wish-preset').value;
-
-  document.getElementById('preview-names').textContent = `${f1} & ${f2}`;
-  document.getElementById('preview-message').textContent = custom || preset;
-
-  releasedCount += 1;
-  document.getElementById('lantern-count').textContent = `🏮 ${releasedCount} Lantern${releasedCount === 1 ? '' : 's'} Released`;
-
-  releaseLantern(`${f1} & ${f2}`);
-  launchFirework(width * 0.5, height * 0.3, 80);
 });
