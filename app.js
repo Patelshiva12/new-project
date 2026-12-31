@@ -217,7 +217,6 @@ loginForm.addEventListener('submit', (e) => {
   }
 
   loginError.hidden = true;
-  document.getElementById('personal-greeting').textContent = `For You, ${name}`;
   document.getElementById('welcome-pill').textContent = `✦ Welcome, ${name}`;
 
   loginScreen.hidden = true;
