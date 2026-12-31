@@ -12,6 +12,7 @@ window.addEventListener('resize', () => {
 const COLORS = ['#ffd166', '#ff4d8d', '#38bdf8', '#a855f7', '#4ade80', '#fff0b3'];
 const particles = [];
 const lanterns = [];
+const shootingStars = [];
 const stars = Array.from({ length: 110 }, () => ({
   x: Math.random() * width,
   y: Math.random() * height,
@@ -110,6 +111,17 @@ setInterval(() => {
   );
 }, 2400);
 
+setInterval(() => {
+  if (document.hidden) return;
+  shootingStars.push({
+    x: Math.random() * width * 0.7,
+    y: Math.random() * height * 0.3,
+    vx: 10 + Math.random() * 6,
+    vy: 3 + Math.random() * 3,
+    life: 1,
+  });
+}, 3200);
+
 function animate() {
   ctx.fillStyle = 'rgba(6, 7, 20, 0.22)';
   ctx.fillRect(0, 0, width, height);
@@ -149,6 +161,20 @@ function animate() {
       l.y = height + 40;
       l.x = Math.random() * width;
     }
+  }
+
+  for (let i = shootingStars.length - 1; i >= 0; i--) {
+    const st = shootingStars[i];
+    ctx.strokeStyle = `rgba(255, 240, 179, ${st.life})`;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(st.x, st.y);
+    ctx.lineTo(st.x - st.vx * 3.5, st.y - st.vy * 3.5);
+    ctx.stroke();
+    st.x += st.vx;
+    st.y += st.vy;
+    st.life -= 0.03;
+    if (st.life <= 0) shootingStars.splice(i, 1);
   }
 
   for (let i = particles.length - 1; i >= 0; i--) {
@@ -221,16 +247,33 @@ const lightboxImg = document.getElementById('lightbox-img');
 const lightboxTitle = document.getElementById('lightbox-title');
 const lightboxDesc = document.getElementById('lightbox-desc');
 
-document.querySelectorAll('.art-card').forEach((card) => {
-  card.addEventListener('click', () => {
-    const img = card.querySelector('img');
+const featuredFrame = document.getElementById('featured-frame');
+if (featuredFrame) {
+  featuredFrame.addEventListener('click', () => {
+    const img = featuredFrame.querySelector('img');
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
-    lightboxTitle.textContent = card.dataset.title || '';
-    lightboxDesc.textContent = card.dataset.desc || '';
+    lightboxTitle.textContent = 'Two Souls, One Horizon • 2027';
+    lightboxDesc.textContent = 'Years may change, calendars may flip — but my favorite place in 2027 will always be right beside you. Happy New Year, Bestie!';
     lightbox.hidden = false;
   });
-});
+}
+
+const magicHugBtn = document.getElementById('btn-magic-hug');
+if (magicHugBtn) {
+  magicHugBtn.addEventListener('click', () => {
+    releaseLantern('Besties 2027');
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => {
+        launchFirework(
+          Math.random() * (width * 0.65) + width * 0.18,
+          Math.random() * (height * 0.4) + height * 0.12,
+          72
+        );
+      }, i * 180);
+    }
+  });
+}
 
 document.getElementById('lightbox-close').addEventListener('click', () => {
   lightbox.hidden = true;
