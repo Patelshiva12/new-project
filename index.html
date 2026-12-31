@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Best Friends &amp; Midnight Magic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="magic-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-spark">✦</span>
+      <span>2027 Magic</span>
+    </div>
+    <nav class="nav-actions">
+      <button id="btn-finale" class="btn btn-gold" type="button">✨ Launch Fireworks</button>
+      <button id="btn-sound" class="btn btn-glass" type="button" aria-pressed="false">🔇 Sound Off</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">December 31, 2026 &rarr; January 1, 2027</p>
+        <h1 class="hero-title">
+          <span class="script-accent">Happy New Year</span>
+          <span class="year-glow">2027</span>
+        </h1>
+        <p class="hero-subtitle">
+          To the best friends who turn ordinary nights into unforgettable magic.
+          Click anywhere in the sky to launch fireworks, release a glowing wish lantern, and celebrate together!
+        </p>
+
+        <div class="countdown-card" id="countdown-card">
+          <div class="countdown-label" id="countdown-label">Countdown to Midnight Magic 2027</div>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-box"><span id="cd-hours">00</span><small>Hours</small></div>
+            <div class="time-sep">:</div>
+            <div class="time-box"><span id="cd-mins">00</span><small>Minutes</small></div>
+            <div class="time-sep">:</div>
+            <div class="time-box"><span id="cd-secs">00</span><small>Seconds</small></div>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#gallery" class="btn btn-gold">🌟 Explore Magic Gallery</a>
+          <a href="#creator" class="btn btn-glass">🪄 Create Friendship Wish</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="frame-glow">
+          <img src="images/hero-celebration.jpg" alt="Best friends girl and boy celebrating Happy New Year 2027 with sparklers and fireworks" />
+          <div class="frame-caption">Best Friends Forever &bull; Sparklers &amp; Midnight Sky 2027</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="section-header">
+        <p class="eyebrow">Curated New Year Artwork</p>
+        <h2>Best Friends, Creation &amp; Magic</h2>
+        <p>Click any artwork to view it in full-screen magic mode.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="art-card" data-title="Sparklers &amp; Midnight Wishes 2027" data-desc="Two best friends lighting up the night sky with golden sparklers, floating lanterns, and endless dreams for 2027.">
+          <div class="art-img-wrap">
+            <img src="images/hero-celebration.jpg" alt="Girl and boy best friends holding sparklers under 2027 fireworks" />
+          </div>
+          <div class="art-body">
+            <span class="tag">Best Friends &bull; Sparklers</span>
+            <h3>Midnight Sparkler Magic</h3>
+            <p>Side by side as the sky blooms with golden 2027 fireworks and floating lanterns.</p>
+          </div>
+        </article>
+
+        <article class="art-card" data-title="Rooftop Toast Under the Stars" data-desc="Warm fairy lights, laughter, and a New Year toast between a girl and boy best friend beneath purple and gold fireworks.">
+          <div class="art-img-wrap">
+            <img src="images/friends-rooftop.jpg" alt="Girl and boy best friends toasting on a cozy fairy-lit rooftop" />
+          </div>
+          <div class="art-body">
+            <span class="tag">Girl &amp; Boy &bull; Friendship</span>
+            <h3>Rooftop Starlight Toast</h3>
+            <p>Cozy sweaters, fairy lights, and a toast to another year of shared adventures.</p>
+          </div>
+        </article>
+
+        <article class="art-card" data-title="Enchanted 2027 Crystal Orb" data-desc="A glowing crystal orb of creation and magic, swirling with golden stardust and sky lanterns over the midnight city.">
+          <div class="art-img-wrap">
+            <img src="images/magical-orb.jpg" alt="Enchanted 2027 crystal orb with swirling golden magic and sky lanterns" />
+          </div>
+          <div class="art-body">
+            <span class="tag">Creation &amp; Magic</span>
+            <h3>The 2027 Wish Crystal</h3>
+            <p>Swirling stardust, floating lanterns, and pure New Year creation energy.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="creator" class="section creator-section">
+      <div class="section-header">
+        <p class="eyebrow">Interactive Magic Studio</p>
+        <h2>Create &amp; Release Your New Year Wish</h2>
+        <p>Personalize a glowing Best Friends 2027 card and send a wish lantern into the sky.</p>
+      </div>
+
+      <div class="creator-layout">
+        <form id="wish-form" class="glass-panel">
+          <div class="field">
+            <label for="friend-one">First Best Friend (e.g. Girl)</label>
+            <input id="friend-one" type="text" maxlength="28" value="Aarohi" placeholder="Enter name..." required />
+          </div>
+          <div class="field">
+            <label for="friend-two">Second Best Friend (e.g. Boy)</label>
+            <input id="friend-two" type="text" maxlength="28" value="Aarav" placeholder="Enter name..." required />
+          </div>
+          <div class="field">
+            <label for="wish-preset">Magic Blessing</label>
+            <select id="wish-preset">
+              <option value="May 2027 bring us endless laughter, midnight road trips, and dreams that sparkle brighter than fireworks!">Endless Laughter &amp; Dreams</option>
+              <option value="No matter where 2027 takes us, our friendship stays golden, magical, and unbreakable!">Golden Unbreakable Friendship</option>
+              <option value="Here's to 365 new days of creation, courage, cozy rooftop talks, and pure magic together!">365 Days of Creation &amp; Magic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="custom-wish">Custom Wish (optional)</label>
+            <textarea id="custom-wish" rows="2" maxlength="160" placeholder="Write your own New Year wish..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold full-width">🏮 Release Wish Lantern &amp; Sparkle</button>
+        </form>
+
+        <div class="wish-preview glass-panel" id="wish-preview">
+          <div class="wish-badge">✦ 2027 Friendship Spell ✦</div>
+          <h3 id="preview-names">Aarohi &amp; Aarav</h3>
+          <p id="preview-message">May 2027 bring us endless laughter, midnight road trips, and dreams that sparkle brighter than fireworks!</p>
+          <div class="wish-footer">
+            <span>Sealed with Midnight Stardust</span>
+            <span id="lantern-count">🏮 0 Lanterns Released</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-desc"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Made with ✨ Creation &amp; Magic for Happy New Year 2027 &bull; Click anywhere in the sky for fireworks!</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
